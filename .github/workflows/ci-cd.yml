@@ -66,7 +66,7 @@ jobs:
 
       - name: Build Backend Docker Image
         run: |
-          docker build -t parksense-backend:latest ./backend
+          docker build -t parksense-backend:latest -f backend/Dockerfile .
 
       - name: Build Frontend Docker Image
         run: |

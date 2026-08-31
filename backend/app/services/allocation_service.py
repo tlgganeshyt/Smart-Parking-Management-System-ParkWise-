@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.allocation import ParkingAllocation
 from app.models.slot import ParkingSlot
+from app.models.lot import ParkingLot
 from app.repositories.allocation import allocation_repository
 from app.repositories.slot import slot_repository
 from app.schemas.allocation import AllocationCreate
