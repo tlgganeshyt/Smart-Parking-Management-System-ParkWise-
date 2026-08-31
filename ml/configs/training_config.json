@@ -1,0 +1,47 @@
+{
+  "target": "availability_probability",
+  "secondary_targets": [
+    "prediction_confidence",
+    "parking_risk_score"
+  ],
+  "random_state": 42,
+  "split_ratio": {
+    "train": 0.8,
+    "validation": 0.1,
+    "test": 0.1
+  },
+  "feature_handling": {
+    "id_columns": [
+      "record_id",
+      "parking_id",
+      "parking_name"
+    ],
+    "date_columns": [
+      "timestamp"
+    ],
+    "leakage_columns": [
+      "record_id",
+      "parking_id",
+      "parking_name",
+      "timestamp",
+      "occupied_slots",
+      "available_slots",
+      "occupancy_percentage",
+      "predicted_occupancy",
+      "historical_occupancy",
+      "average_daily_occupancy",
+      "weekly_occupancy",
+      "monthly_occupancy"
+    ],
+    "numeric_fill_strategy": "median",
+    "categorical_fill_strategy": "most_frequent"
+  },
+  "evaluation_metrics": [
+    "mae",
+    "rmse",
+    "r2",
+    "mape",
+    "training_time_seconds",
+    "prediction_time_seconds"
+  ]
+}

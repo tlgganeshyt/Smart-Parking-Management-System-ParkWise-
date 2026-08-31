@@ -1,0 +1,314 @@
+[
+  {
+    "column": "record_id",
+    "data_type": "string",
+    "description": "Unique synthetic dataset record identifier",
+    "valid_range": "non-empty unique value"
+  },
+  {
+    "column": "parking_id",
+    "data_type": "string",
+    "description": "Stable parking facility identifier",
+    "valid_range": "pattern PK-XXX-0000000"
+  },
+  {
+    "column": "parking_name",
+    "data_type": "string",
+    "description": "Human-readable parking name",
+    "valid_range": "non-empty string"
+  },
+  {
+    "column": "parking_type",
+    "data_type": "categorical",
+    "description": "Parking infrastructure type",
+    "valid_range": "garage, surface, street"
+  },
+  {
+    "column": "parking_zone",
+    "data_type": "categorical",
+    "description": "Logical parking demand zone",
+    "valid_range": "defined zone profile"
+  },
+  {
+    "column": "city",
+    "data_type": "string",
+    "description": "City where parking facility is located",
+    "valid_range": "non-empty string"
+  },
+  {
+    "column": "latitude",
+    "data_type": "float",
+    "description": "Parking latitude coordinate",
+    "valid_range": "-90 to 90"
+  },
+  {
+    "column": "longitude",
+    "data_type": "float",
+    "description": "Parking longitude coordinate",
+    "valid_range": "-180 to 180"
+  },
+  {
+    "column": "capacity",
+    "data_type": "integer",
+    "description": "Total parking capacity",
+    "valid_range": "positive integer"
+  },
+  {
+    "column": "occupied_slots",
+    "data_type": "integer",
+    "description": "Occupied slots at timestamp",
+    "valid_range": "0 to capacity"
+  },
+  {
+    "column": "available_slots",
+    "data_type": "integer",
+    "description": "Available slots at timestamp",
+    "valid_range": "0 to capacity"
+  },
+  {
+    "column": "parking_cost",
+    "data_type": "float",
+    "description": "Parking cost per hour",
+    "valid_range": "0 or greater"
+  },
+  {
+    "column": "covered_parking",
+    "data_type": "boolean",
+    "description": "Whether parking is covered",
+    "valid_range": "true or false"
+  },
+  {
+    "column": "ev_charging",
+    "data_type": "boolean",
+    "description": "Whether EV charging is available",
+    "valid_range": "true or false"
+  },
+  {
+    "column": "security_rating",
+    "data_type": "float",
+    "description": "Security score for parking facility",
+    "valid_range": "1.0 to 5.0"
+  },
+  {
+    "column": "accessibility",
+    "data_type": "boolean",
+    "description": "Accessibility availability flag",
+    "valid_range": "true or false"
+  },
+  {
+    "column": "timestamp",
+    "data_type": "datetime",
+    "description": "Observation timestamp",
+    "valid_range": "ISO 8601 UTC"
+  },
+  {
+    "column": "hour",
+    "data_type": "integer",
+    "description": "Hour of day",
+    "valid_range": "0 to 23"
+  },
+  {
+    "column": "minute",
+    "data_type": "integer",
+    "description": "Minute of hour",
+    "valid_range": "0 to 59"
+  },
+  {
+    "column": "day",
+    "data_type": "integer",
+    "description": "Day of month",
+    "valid_range": "1 to 31"
+  },
+  {
+    "column": "week",
+    "data_type": "integer",
+    "description": "ISO week number",
+    "valid_range": "1 to 53"
+  },
+  {
+    "column": "month",
+    "data_type": "integer",
+    "description": "Calendar month",
+    "valid_range": "1 to 12"
+  },
+  {
+    "column": "season",
+    "data_type": "categorical",
+    "description": "Season derived from timestamp",
+    "valid_range": "winter, spring, summer, autumn"
+  },
+  {
+    "column": "weekend",
+    "data_type": "boolean",
+    "description": "Weekend flag",
+    "valid_range": "true or false"
+  },
+  {
+    "column": "holiday",
+    "data_type": "boolean",
+    "description": "Holiday flag",
+    "valid_range": "true or false"
+  },
+  {
+    "column": "peak_hour",
+    "data_type": "boolean",
+    "description": "Peak-hour flag",
+    "valid_range": "true or false"
+  },
+  {
+    "column": "traffic_density",
+    "data_type": "float",
+    "description": "Traffic density index",
+    "valid_range": "0.0 to 1.0"
+  },
+  {
+    "column": "average_speed",
+    "data_type": "float",
+    "description": "Average road speed in kph",
+    "valid_range": "0 or greater"
+  },
+  {
+    "column": "road_congestion",
+    "data_type": "float",
+    "description": "Road congestion index",
+    "valid_range": "0.0 to 1.0"
+  },
+  {
+    "column": "eta",
+    "data_type": "float",
+    "description": "Estimated arrival time in minutes",
+    "valid_range": "0 or greater"
+  },
+  {
+    "column": "distance",
+    "data_type": "float",
+    "description": "Route distance in kilometers",
+    "valid_range": "0 or greater"
+  },
+  {
+    "column": "walking_distance",
+    "data_type": "float",
+    "description": "Estimated walking distance in kilometers",
+    "valid_range": "0 or greater"
+  },
+  {
+    "column": "temperature",
+    "data_type": "float",
+    "description": "Ambient temperature in Celsius",
+    "valid_range": "reasonable weather range"
+  },
+  {
+    "column": "humidity",
+    "data_type": "float",
+    "description": "Relative humidity percentage",
+    "valid_range": "0 to 100"
+  },
+  {
+    "column": "rainfall",
+    "data_type": "float",
+    "description": "Rainfall in millimeters",
+    "valid_range": "0 or greater"
+  },
+  {
+    "column": "wind_speed",
+    "data_type": "float",
+    "description": "Wind speed in kph",
+    "valid_range": "0 or greater"
+  },
+  {
+    "column": "weather_condition",
+    "data_type": "categorical",
+    "description": "Weather state",
+    "valid_range": "clear, cloudy, rainy, windy, foggy, stormy"
+  },
+  {
+    "column": "nearby_event",
+    "data_type": "boolean",
+    "description": "Nearby event presence flag",
+    "valid_range": "true or false"
+  },
+  {
+    "column": "event_type",
+    "data_type": "categorical",
+    "description": "Nearby event classification",
+    "valid_range": "sports, concert, conference, festival, retail_sale, community, religious, airport_peak, none"
+  },
+  {
+    "column": "expected_crowd",
+    "data_type": "integer",
+    "description": "Expected event crowd size",
+    "valid_range": "0 or greater"
+  },
+  {
+    "column": "event_distance",
+    "data_type": "float",
+    "description": "Distance to event in kilometers",
+    "valid_range": "0 or greater"
+  },
+  {
+    "column": "historical_occupancy",
+    "data_type": "float",
+    "description": "Historical average occupancy percentage",
+    "valid_range": "0 to 100"
+  },
+  {
+    "column": "average_daily_occupancy",
+    "data_type": "float",
+    "description": "Average daily occupancy percentage",
+    "valid_range": "0 to 100"
+  },
+  {
+    "column": "weekly_occupancy",
+    "data_type": "float",
+    "description": "Weekly occupancy percentage",
+    "valid_range": "0 to 100"
+  },
+  {
+    "column": "monthly_occupancy",
+    "data_type": "float",
+    "description": "Monthly occupancy percentage",
+    "valid_range": "0 to 100"
+  },
+  {
+    "column": "preferred_distance",
+    "data_type": "float",
+    "description": "User preferred walking or drive distance in km",
+    "valid_range": "0 or greater"
+  },
+  {
+    "column": "preferred_cost",
+    "data_type": "float",
+    "description": "User preferred parking cost",
+    "valid_range": "0 or greater"
+  },
+  {
+    "column": "vehicle_type",
+    "data_type": "categorical",
+    "description": "User vehicle type",
+    "valid_range": "sedan, suv, compact, motorcycle, ev"
+  },
+  {
+    "column": "ev_vehicle",
+    "data_type": "boolean",
+    "description": "Whether the user drives an EV",
+    "valid_range": "true or false"
+  },
+  {
+    "column": "predicted_occupancy",
+    "data_type": "integer",
+    "description": "Predicted occupied slots",
+    "valid_range": "0 to capacity"
+  },
+  {
+    "column": "occupancy_percentage",
+    "data_type": "float",
+    "description": "Predicted occupancy percentage",
+    "valid_range": "0 to 100"
+  },
+  {
+    "column": "availability_probability",
+    "data_type": "float",
+    "description": "Probability of suitable availability",
+    "valid_range": "0.0 to 1.0"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "target": "availability_probability",
+  "excluded_features": [
+    "record_id",
+    "parking_id",
+    "parking_name",
+    "timestamp",
+    "occupied_slots",
+    "available_slots",
+    "occupancy_percentage",
+    "predicted_occupancy",
+    "historical_occupancy",
+    "average_daily_occupancy",
+    "weekly_occupancy",
+    "monthly_occupancy"
+  ],
+  "excluded_reason": "Removed identifier, direct occupancy, and occupancy-aggregation columns that can leak target information.",
+  "timestamp": "2026-07-18T07:05:05.043917+00:00"
+}

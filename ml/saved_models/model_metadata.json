@@ -1,0 +1,73 @@
+{
+  "best_model": "GradientBoostingRegressor",
+  "target": "availability_probability",
+  "secondary_targets": [
+    "prediction_confidence",
+    "parking_risk_score"
+  ],
+  "selected_by": [
+    "val_r2",
+    "val_rmse",
+    "val_mae"
+  ],
+  "validation_metrics": {
+    "mae": 0.04151468108726857,
+    "rmse": 0.05222291220196085,
+    "r2": 0.8540751129514113,
+    "mape": 0.13035624708764137
+  },
+  "test_metrics": {
+    "mae": 0.042307598072173457,
+    "rmse": 0.05279258912147653,
+    "r2": 0.8520909088914568,
+    "mape": 0.13504009660007907
+  },
+  "feature_count": 87,
+  "feature_columns": [
+    "parking_type",
+    "parking_zone",
+    "city",
+    "latitude",
+    "longitude",
+    "capacity",
+    "parking_cost",
+    "covered_parking",
+    "ev_charging",
+    "security_rating",
+    "accessibility",
+    "hour",
+    "minute",
+    "day",
+    "week",
+    "month",
+    "season",
+    "weekend",
+    "holiday",
+    "peak_hour",
+    "traffic_density",
+    "average_speed",
+    "road_congestion",
+    "eta",
+    "distance",
+    "walking_distance",
+    "temperature",
+    "humidity",
+    "rainfall",
+    "wind_speed",
+    "weather_condition",
+    "nearby_event",
+    "event_type",
+    "expected_crowd",
+    "event_distance",
+    "preferred_distance",
+    "preferred_cost",
+    "vehicle_type",
+    "ev_vehicle",
+    "timestamp_year",
+    "timestamp_month",
+    "timestamp_day",
+    "timestamp_hour",
+    "timestamp_dayofweek"
+  ],
+  "generated_at": "2026-07-18T07:06:27.260339+00:00"
+}

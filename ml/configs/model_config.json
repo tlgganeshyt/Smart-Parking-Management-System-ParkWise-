@@ -1,0 +1,59 @@
+{
+  "models": {
+    "RandomForestRegressor": {
+      "n_estimators": 300,
+      "max_depth": 18,
+      "min_samples_split": 2,
+      "min_samples_leaf": 1,
+      "random_state": 42,
+      "n_jobs": -1
+    },
+    "ExtraTreesRegressor": {
+      "n_estimators": 300,
+      "max_depth": 20,
+      "min_samples_split": 2,
+      "min_samples_leaf": 1,
+      "random_state": 42,
+      "n_jobs": -1
+    },
+    "GradientBoostingRegressor": {
+      "n_estimators": 250,
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "random_state": 42
+    },
+    "HistGradientBoostingRegressor": {
+      "max_iter": 350,
+      "learning_rate": 0.05,
+      "max_depth": 8,
+      "random_state": 42
+    },
+    "XGBoostRegressor": {
+      "n_estimators": 400,
+      "learning_rate": 0.05,
+      "max_depth": 6,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "random_state": 42
+    },
+    "LightGBMRegressor": {
+      "n_estimators": 500,
+      "learning_rate": 0.05,
+      "num_leaves": 31,
+      "random_state": 42
+    },
+    "CatBoostRegressor": {
+      "iterations": 500,
+      "learning_rate": 0.05,
+      "depth": 8,
+      "loss_function": "RMSE",
+      "verbose": false,
+      "random_seed": 42
+    }
+  },
+  "ranking": {
+    "primary_metric": "r2",
+    "secondary_metric": "rmse",
+    "tertiary_metric": "mae"
+  }
+}

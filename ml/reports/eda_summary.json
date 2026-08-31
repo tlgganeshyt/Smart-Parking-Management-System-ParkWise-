@@ -1,0 +1,1267 @@
+{
+  "summary": {
+    "dataset": {
+      "rows": 10000,
+      "columns": 52,
+      "missing_values": 0,
+      "duplicate_rows": 0,
+      "column_missing_values": {
+        "record_id": 0,
+        "parking_id": 0,
+        "parking_name": 0,
+        "parking_type": 0,
+        "parking_zone": 0,
+        "city": 0,
+        "latitude": 0,
+        "longitude": 0,
+        "capacity": 0,
+        "occupied_slots": 0,
+        "available_slots": 0,
+        "parking_cost": 0,
+        "covered_parking": 0,
+        "ev_charging": 0,
+        "security_rating": 0,
+        "accessibility": 0,
+        "timestamp": 0,
+        "hour": 0,
+        "minute": 0,
+        "day": 0,
+        "week": 0,
+        "month": 0,
+        "season": 0,
+        "weekend": 0,
+        "holiday": 0,
+        "peak_hour": 0,
+        "traffic_density": 0,
+        "average_speed": 0,
+        "road_congestion": 0,
+        "eta": 0,
+        "distance": 0,
+        "walking_distance": 0,
+        "temperature": 0,
+        "humidity": 0,
+        "rainfall": 0,
+        "wind_speed": 0,
+        "weather_condition": 0,
+        "nearby_event": 0,
+        "event_type": 0,
+        "expected_crowd": 0,
+        "event_distance": 0,
+        "historical_occupancy": 0,
+        "average_daily_occupancy": 0,
+        "weekly_occupancy": 0,
+        "monthly_occupancy": 0,
+        "preferred_distance": 0,
+        "preferred_cost": 0,
+        "vehicle_type": 0,
+        "ev_vehicle": 0,
+        "predicted_occupancy": 0,
+        "occupancy_percentage": 0,
+        "availability_probability": 0
+      },
+      "unique_values": {
+        "record_id": 10000,
+        "parking_id": 10000,
+        "parking_name": 5611,
+        "parking_type": 3,
+        "parking_zone": 10,
+        "city": 5,
+        "latitude": 9796,
+        "longitude": 9830,
+        "capacity": 1161,
+        "occupied_slots": 1023,
+        "available_slots": 513,
+        "parking_cost": 1952,
+        "covered_parking": 2,
+        "ev_charging": 2,
+        "security_rating": 37,
+        "accessibility": 2,
+        "timestamp": 9999,
+        "hour": 24,
+        "minute": 60,
+        "day": 31,
+        "week": 53,
+        "month": 12,
+        "season": 4,
+        "weekend": 2,
+        "holiday": 2,
+        "peak_hour": 2,
+        "traffic_density": 48,
+        "average_speed": 1390,
+        "road_congestion": 3873,
+        "eta": 1549,
+        "distance": 828,
+        "walking_distance": 320,
+        "temperature": 281,
+        "humidity": 528,
+        "rainfall": 1358,
+        "wind_speed": 1887,
+        "weather_condition": 6,
+        "nearby_event": 2,
+        "event_type": 9,
+        "expected_crowd": 1573,
+        "event_distance": 641,
+        "historical_occupancy": 4510,
+        "average_daily_occupancy": 4483,
+        "weekly_occupancy": 4550,
+        "monthly_occupancy": 4527,
+        "preferred_distance": 239,
+        "preferred_cost": 1479,
+        "vehicle_type": 5,
+        "ev_vehicle": 2,
+        "predicted_occupancy": 1019,
+        "occupancy_percentage": 4570,
+        "availability_probability": 4478
+      }
+    },
+    "numeric_statistics": {
+      "latitude": {
+        "mean": 37.664072551000004,
+        "median": 37.775071,
+        "mode": 37.7754,
+        "std": 0.19908293783624992,
+        "min": 37.299967,
+        "max": 37.906357,
+        "variance": 0.03963401613751215,
+        "q1": 37.44787025,
+        "q3": 37.808679
+      },
+      "longitude": {
+        "mean": -122.23686509779999,
+        "median": -122.2877475,
+        "mode": -121.901911,
+        "std": 0.19263496052478082,
+        "min": -122.454381,
+        "max": -121.853147,
+        "variance": 0.03710822801638387,
+        "q1": -122.392093,
+        "q3": -122.1487685
+      },
+      "capacity": {
+        "mean": 434.5442,
+        "median": 375.0,
+        "mode": 229.0,
+        "std": 264.61241168773984,
+        "min": 90.0,
+        "max": 1600.0,
+        "variance": 70019.72841920191,
+        "q1": 259.0,
+        "q3": 525.0
+      },
+      "occupied_slots": {
+        "mean": 320.2671,
+        "median": 271.0,
+        "mode": 217.0,
+        "std": 210.75614195730398,
+        "min": 31.0,
+        "max": 1560.0,
+        "variance": 44418.15137272727,
+        "q1": 179.0,
+        "q3": 407.0
+      },
+      "available_slots": {
+        "mean": 114.2771,
+        "median": 96.0,
+        "mode": 0.0,
+        "std": 86.27626600054907,
+        "min": 0.0,
+        "max": 710.0,
+        "variance": 7443.594074997499,
+        "q1": 60.0,
+        "q3": 144.0
+      },
+      "parking_cost": {
+        "mean": 7.614375,
+        "median": 6.68,
+        "mode": 4.0,
+        "std": 4.914252691643638,
+        "min": 0.01,
+        "max": 28.34,
+        "variance": 24.149879517326735,
+        "q1": 4.307499999999999,
+        "q3": 9.5025
+      },
+      "security_rating": {
+        "mean": 3.7565,
+        "median": 3.8,
+        "mode": 3.7,
+        "std": 0.6380975370949842,
+        "min": 1.3,
+        "max": 5.0,
+        "variance": 0.4071684668466847,
+        "q1": 3.3,
+        "q3": 4.2
+      },
+      "hour": {
+        "mean": 11.5283,
+        "median": 12.0,
+        "mode": 7.0,
+        "std": 6.926181943151,
+        "min": 0.0,
+        "max": 23.0,
+        "variance": 47.97199630963096,
+        "q1": 6.0,
+        "q3": 18.0
+      },
+      "minute": {
+        "mean": 29.5303,
+        "median": 30.0,
+        "mode": 4.0,
+        "std": 17.224992073879005,
+        "min": 0.0,
+        "max": 59.0,
+        "variance": 296.70035194519454,
+        "q1": 15.0,
+        "q3": 44.0
+      },
+      "day": {
+        "mean": 15.6142,
+        "median": 16.0,
+        "mode": 17.0,
+        "std": 8.778352026800397,
+        "min": 1.0,
+        "max": 31.0,
+        "variance": 77.05946430643064,
+        "q1": 8.0,
+        "q3": 23.0
+      },
+      "week": {
+        "mean": 26.5734,
+        "median": 27.0,
+        "mode": 6.0,
+        "std": 15.023208116717676,
+        "min": 1.0,
+        "max": 53.0,
+        "variance": 225.69678211821184,
+        "q1": 14.0,
+        "q3": 40.0
+      },
+      "month": {
+        "mean": 6.4984,
+        "median": 7.0,
+        "mode": 7.0,
+        "std": 3.4357499731190826,
+        "min": 1.0,
+        "max": 12.0,
+        "variance": 11.804377877787777,
+        "q1": 4.0,
+        "q3": 9.0
+      },
+      "traffic_density": {
+        "mean": 0.398653,
+        "median": 0.37,
+        "mode": 0.35,
+        "std": 0.11341887838978801,
+        "min": 0.24,
+        "max": 0.77,
+        "variance": 0.01286384197519752,
+        "q1": 0.31,
+        "q3": 0.49
+      },
+      "average_speed": {
+        "mean": 39.767667,
+        "median": 41.35,
+        "mode": 42.75,
+        "std": 5.577799258808814,
+        "min": 13.38,
+        "max": 46.6,
+        "variance": 31.111844571568156,
+        "q1": 36.8,
+        "q3": 44.15
+      },
+      "road_congestion": {
+        "mean": 0.38174758999999997,
+        "median": 0.3622,
+        "mode": 0.3197,
+        "std": 0.11066907263800378,
+        "min": 0.1709,
+        "max": 0.771,
+        "variance": 0.012247643638555756,
+        "q1": 0.2962,
+        "q3": 0.46275
+      },
+      "eta": {
+        "mean": 9.078172,
+        "median": 8.69,
+        "mode": 6.65,
+        "std": 3.481745799709878,
+        "min": 2.72,
+        "max": 39.21,
+        "variance": 12.122553813797378,
+        "q1": 6.54,
+        "q3": 11.13
+      },
+      "distance": {
+        "mean": 3.291211,
+        "median": 3.17,
+        "mode": 0.25,
+        "std": 1.8508760946402574,
+        "min": 0.25,
+        "max": 11.04,
+        "variance": 3.425742317710771,
+        "q1": 1.88,
+        "q3": 4.55
+      },
+      "walking_distance": {
+        "mean": 0.9889240000000001,
+        "median": 0.91,
+        "mode": 0.09,
+        "std": 0.6127093956390341,
+        "min": 0.05,
+        "max": 3.89,
+        "variance": 0.37541280350435047,
+        "q1": 0.53,
+        "q3": 1.36
+      },
+      "temperature": {
+        "mean": 19.040210000000002,
+        "median": 19.0,
+        "mode": 14.9,
+        "std": 6.501501911759379,
+        "min": 5.0,
+        "max": 33.0,
+        "variance": 42.26952710861086,
+        "q1": 14.4,
+        "q3": 23.7
+      },
+      "humidity": {
+        "mean": 62.63527,
+        "median": 62.6,
+        "mode": 78.0,
+        "std": 12.344337782750012,
+        "min": 40.0,
+        "max": 99.0,
+        "variance": 152.38267529462948,
+        "q1": 52.5,
+        "q3": 72.7
+      },
+      "rainfall": {
+        "mean": 2.2711580000000002,
+        "median": 0.0,
+        "mode": 0.0,
+        "std": 5.116147215949667,
+        "min": 0.0,
+        "max": 28.0,
+        "variance": 26.174962335269527,
+        "q1": 0.0,
+        "q3": 0.0
+      },
+      "wind_speed": {
+        "mean": 13.260371000000003,
+        "median": 13.37,
+        "mode": 14.78,
+        "std": 5.283658020402783,
+        "min": 4.0,
+        "max": 25.99,
+        "variance": 27.917042076566663,
+        "q1": 8.72,
+        "q3": 17.82
+      },
+      "expected_crowd": {
+        "mean": 766.0233,
+        "median": 0.0,
+        "mode": 0.0,
+        "std": 2279.1232587203253,
+        "min": 0.0,
+        "max": 13924.0,
+        "variance": 5194402.828439955,
+        "q1": 0.0,
+        "q3": 0.0
+      },
+      "event_distance": {
+        "mean": 3.7424630000000003,
+        "median": 3.665,
+        "mode": 2.13,
+        "std": 1.5831082675577437,
+        "min": 0.1,
+        "max": 6.5,
+        "variance": 2.5062317868096806,
+        "q1": 2.52,
+        "q3": 5.09
+      },
+      "historical_occupancy": {
+        "mean": 71.883807,
+        "median": 72.06,
+        "mode": 100.0,
+        "std": 14.118930142740581,
+        "min": 25.79,
+        "max": 100.0,
+        "variance": 199.34418837558857,
+        "q1": 62.46,
+        "q3": 81.6925
+      },
+      "average_daily_occupancy": {
+        "mean": 67.58533600000001,
+        "median": 67.88,
+        "mode": 68.48,
+        "std": 13.4198465630305,
+        "min": 22.73,
+        "max": 97.5,
+        "variance": 180.09228177528152,
+        "q1": 58.6375,
+        "q3": 76.87
+      },
+      "weekly_occupancy": {
+        "mean": 70.692225,
+        "median": 70.87,
+        "mode": 100.0,
+        "std": 14.067767036253965,
+        "min": 23.98,
+        "max": 100.0,
+        "variance": 197.90206938631366,
+        "q1": 61.2,
+        "q3": 80.4525
+      },
+      "monthly_occupancy": {
+        "mean": 72.209187,
+        "median": 72.275,
+        "mode": 100.0,
+        "std": 14.546120541619064,
+        "min": 23.39,
+        "max": 100.0,
+        "variance": 211.58962281131213,
+        "q1": 62.447500000000005,
+        "q3": 82.46
+      },
+      "preferred_distance": {
+        "mean": 0.9129099999999999,
+        "median": 0.9,
+        "mode": 0.1,
+        "std": 0.47778783996874824,
+        "min": 0.1,
+        "max": 2.88,
+        "variance": 0.22828122002200216,
+        "q1": 0.57,
+        "q3": 1.24
+      },
+      "preferred_cost": {
+        "mean": 5.382650999999999,
+        "median": 4.97,
+        "mode": 0.0,
+        "std": 3.295591675958729,
+        "min": 0.0,
+        "max": 19.28,
+        "variance": 10.860924494648465,
+        "q1": 3.14,
+        "q3": 6.94
+      },
+      "predicted_occupancy": {
+        "mean": 320.2325,
+        "median": 270.0,
+        "mode": 250.0,
+        "std": 211.8873527815591,
+        "min": 30.0,
+        "max": 1571.0,
+        "variance": 44896.25026877688,
+        "q1": 178.0,
+        "q3": 406.0
+      },
+      "occupancy_percentage": {
+        "mean": 71.908955,
+        "median": 72.1,
+        "mode": 100.0,
+        "std": 14.302225940903796,
+        "min": 21.03,
+        "max": 100.0,
+        "variance": 204.55366686466147,
+        "q1": 62.25,
+        "q3": 81.82
+      },
+      "availability_probability": {
+        "mean": 0.35567718,
+        "median": 0.3527,
+        "mode": 0.1725,
+        "std": 0.13890204527315536,
+        "min": 0.0761,
+        "max": 0.7901,
+        "variance": 0.019293778181065705,
+        "q1": 0.2434,
+        "q3": 0.4531
+      }
+    },
+    "outliers": {
+      "latitude": {
+        "count": 0,
+        "ratio": 0.0,
+        "lower_bound": 36.90665712500001,
+        "upper_bound": 38.349892125
+      },
+      "longitude": {
+        "count": 0,
+        "ratio": 0.0,
+        "lower_bound": -122.75707975,
+        "upper_bound": -121.78378175
+      },
+      "capacity": {
+        "count": 574,
+        "ratio": 0.0574,
+        "lower_bound": -140.0,
+        "upper_bound": 924.0
+      },
+      "occupied_slots": {
+        "count": 464,
+        "ratio": 0.0464,
+        "lower_bound": -163.0,
+        "upper_bound": 749.0
+      },
+      "available_slots": {
+        "count": 487,
+        "ratio": 0.0487,
+        "lower_bound": -66.0,
+        "upper_bound": 270.0
+      },
+      "parking_cost": {
+        "count": 507,
+        "ratio": 0.0507,
+        "lower_bound": -3.485000000000001,
+        "upper_bound": 17.295
+      },
+      "security_rating": {
+        "count": 25,
+        "ratio": 0.0025,
+        "lower_bound": 1.9499999999999993,
+        "upper_bound": 5.550000000000001
+      },
+      "hour": {
+        "count": 0,
+        "ratio": 0.0,
+        "lower_bound": -12.0,
+        "upper_bound": 36.0
+      },
+      "minute": {
+        "count": 0,
+        "ratio": 0.0,
+        "lower_bound": -28.5,
+        "upper_bound": 87.5
+      },
+      "day": {
+        "count": 0,
+        "ratio": 0.0,
+        "lower_bound": -14.5,
+        "upper_bound": 45.5
+      },
+      "week": {
+        "count": 0,
+        "ratio": 0.0,
+        "lower_bound": -25.0,
+        "upper_bound": 79.0
+      },
+      "month": {
+        "count": 0,
+        "ratio": 0.0,
+        "lower_bound": -3.5,
+        "upper_bound": 16.5
+      },
+      "traffic_density": {
+        "count": 6,
+        "ratio": 0.0006,
+        "lower_bound": 0.03999999999999998,
+        "upper_bound": 0.76
+      },
+      "average_speed": {
+        "count": 253,
+        "ratio": 0.0253,
+        "lower_bound": 25.774999999999995,
+        "upper_bound": 55.175
+      },
+      "road_congestion": {
+        "count": 20,
+        "ratio": 0.002,
+        "lower_bound": 0.046375000000000055,
+        "upper_bound": 0.712575
+      },
+      "eta": {
+        "count": 171,
+        "ratio": 0.0171,
+        "lower_bound": -0.3450000000000015,
+        "upper_bound": 18.015
+      },
+      "distance": {
+        "count": 42,
+        "ratio": 0.0042,
+        "lower_bound": -2.125,
+        "upper_bound": 8.555
+      },
+      "walking_distance": {
+        "count": 127,
+        "ratio": 0.0127,
+        "lower_bound": -0.7150000000000001,
+        "upper_bound": 2.6050000000000004
+      },
+      "temperature": {
+        "count": 0,
+        "ratio": 0.0,
+        "lower_bound": 0.45000000000000107,
+        "upper_bound": 37.65
+      },
+      "humidity": {
+        "count": 0,
+        "ratio": 0.0,
+        "lower_bound": 22.199999999999996,
+        "upper_bound": 103.0
+      },
+      "rainfall": {
+        "count": 2324,
+        "ratio": 0.2324,
+        "lower_bound": 0.0,
+        "upper_bound": 0.0
+      },
+      "wind_speed": {
+        "count": 0,
+        "ratio": 0.0,
+        "lower_bound": -4.929999999999998,
+        "upper_bound": 31.47
+      },
+      "expected_crowd": {
+        "count": 1758,
+        "ratio": 0.1758,
+        "lower_bound": 0.0,
+        "upper_bound": 0.0
+      },
+      "event_distance": {
+        "count": 0,
+        "ratio": 0.0,
+        "lower_bound": -1.3349999999999995,
+        "upper_bound": 8.945
+      },
+      "historical_occupancy": {
+        "count": 45,
+        "ratio": 0.0045,
+        "lower_bound": 33.61125000000001,
+        "upper_bound": 110.54124999999999
+      },
+      "average_daily_occupancy": {
+        "count": 43,
+        "ratio": 0.0043,
+        "lower_bound": 31.28875,
+        "upper_bound": 104.21875
+      },
+      "weekly_occupancy": {
+        "count": 32,
+        "ratio": 0.0032,
+        "lower_bound": 32.321250000000006,
+        "upper_bound": 109.33125
+      },
+      "monthly_occupancy": {
+        "count": 41,
+        "ratio": 0.0041,
+        "lower_bound": 32.42875000000002,
+        "upper_bound": 112.47874999999998
+      },
+      "preferred_distance": {
+        "count": 36,
+        "ratio": 0.0036,
+        "lower_bound": -0.43500000000000016,
+        "upper_bound": 2.245
+      },
+      "preferred_cost": {
+        "count": 461,
+        "ratio": 0.0461,
+        "lower_bound": -2.56,
+        "upper_bound": 12.64
+      },
+      "predicted_occupancy": {
+        "count": 473,
+        "ratio": 0.0473,
+        "lower_bound": -164.0,
+        "upper_bound": 748.0
+      },
+      "occupancy_percentage": {
+        "count": 33,
+        "ratio": 0.0033,
+        "lower_bound": 32.89500000000001,
+        "upper_bound": 111.17499999999998
+      },
+      "availability_probability": {
+        "count": 2,
+        "ratio": 0.0002,
+        "lower_bound": -0.07114999999999999,
+        "upper_bound": 0.7676499999999999
+      }
+    },
+    "skewness": {
+      "latitude": -0.7683863685874704,
+      "longitude": 0.945327781045591,
+      "capacity": 1.9418752353066957,
+      "occupied_slots": 1.7968235935121253,
+      "available_slots": 2.119310255874223,
+      "parking_cost": 1.641776292474523,
+      "security_rating": -0.15799439862649478,
+      "hour": -0.00886300389204256,
+      "minute": -0.0002123293406332817,
+      "day": 0.023828282802186018,
+      "week": 0.01137693743294526,
+      "month": -0.003229634658906863,
+      "traffic_density": 0.5850329706206026,
+      "average_speed": -1.142770815288458,
+      "road_congestion": 0.4938201395783183,
+      "eta": 0.857557220572573,
+      "distance": 0.386766608603153,
+      "walking_distance": 0.7153387820844768,
+      "temperature": 0.02189252597238226,
+      "humidity": 0.053807699033679414,
+      "rainfall": 2.5554214921417464,
+      "wind_speed": -0.006054020571625286,
+      "expected_crowd": 3.31096502556569,
+      "event_distance": -0.1058611126192522,
+      "historical_occupancy": -0.1619971842795241,
+      "average_daily_occupancy": -0.1558129509434396,
+      "weekly_occupancy": -0.14253814999356942,
+      "monthly_occupancy": -0.16351005341755595,
+      "preferred_distance": 0.251147410817,
+      "preferred_cost": 0.8975730959955714,
+      "predicted_occupancy": 1.808480108364865,
+      "occupancy_percentage": -0.15899166676704324,
+      "availability_probability": 0.27087519313280617
+    },
+    "correlations": {
+      "target_column": "predicted_occupancy",
+      "top_correlations": [
+        {
+          "feature": "occupied_slots",
+          "correlation": 0.9954032269964423,
+          "abs_correlation": 0.9954032269964423
+        },
+        {
+          "feature": "capacity",
+          "correlation": 0.9554757393604969,
+          "abs_correlation": 0.9554757393604969
+        },
+        {
+          "feature": "parking_cost",
+          "correlation": 0.6028606002834989,
+          "abs_correlation": 0.6028606002834989
+        },
+        {
+          "feature": "preferred_cost",
+          "correlation": 0.5855668609865128,
+          "abs_correlation": 0.5855668609865128
+        },
+        {
+          "feature": "available_slots",
+          "correlation": 0.49890193309263453,
+          "abs_correlation": 0.49890193309263453
+        },
+        {
+          "feature": "occupancy_percentage",
+          "correlation": 0.43949922544307013,
+          "abs_correlation": 0.43949922544307013
+        },
+        {
+          "feature": "traffic_density",
+          "correlation": 0.40941721401218134,
+          "abs_correlation": 0.40941721401218134
+        },
+        {
+          "feature": "historical_occupancy",
+          "correlation": 0.4076637867571922,
+          "abs_correlation": 0.4076637867571922
+        },
+        {
+          "feature": "availability_probability",
+          "correlation": -0.4055484555450487,
+          "abs_correlation": 0.4055484555450487
+        },
+        {
+          "feature": "weekly_occupancy",
+          "correlation": 0.40384611856358216,
+          "abs_correlation": 0.40384611856358216
+        },
+        {
+          "feature": "average_daily_occupancy",
+          "correlation": 0.4020666384471925,
+          "abs_correlation": 0.4020666384471925
+        },
+        {
+          "feature": "monthly_occupancy",
+          "correlation": 0.39556775845259645,
+          "abs_correlation": 0.39556775845259645
+        }
+      ]
+    },
+    "class_imbalance": {
+      "record_id": {
+        "top_label": "rec_0000001",
+        "top_ratio": 0.0001,
+        "unique_values": 10000,
+        "distribution": {
+          "rec_0000001": 1,
+          "rec_0000002": 1,
+          "rec_0000003": 1,
+          "rec_0000004": 1,
+          "rec_0000005": 1,
+          "rec_0000006": 1,
+          "rec_0000007": 1,
+          "rec_0000008": 1,
+          "rec_0000009": 1,
+          "rec_0000010": 1
+        }
+      },
+      "parking_id": {
+        "top_label": "PK-SHO-0000001",
+        "top_ratio": 0.0001,
+        "unique_values": 10000,
+        "distribution": {
+          "PK-SHO-0000001": 1,
+          "PK-TRA-0000002": 1,
+          "PK-MAL-0000003": 1,
+          "PK-HOS-0000004": 1,
+          "PK-TRA-0000005": 1,
+          "PK-AIR-0000006": 1,
+          "PK-TRA-0000007": 1,
+          "PK-UNI-0000008": 1,
+          "PK-UNI-0000009": 1,
+          "PK-DOW-0000010": 1
+        }
+      },
+      "parking_name": {
+        "top_label": "CarePoint Parking Level 2 31",
+        "top_ratio": 0.0008,
+        "unique_values": 5611,
+        "distribution": {
+          "CarePoint Parking Level 2 31": 8,
+          "Metro Office Parking South 75": 8,
+          "City Mall Parking Level 1 11": 7,
+          "Transit Hub Parking B 57": 6,
+          "City Mall Parking C 67": 6,
+          "Central Plaza Garage North 02": 6,
+          "Arena Event Parking Lot 17": 6,
+          "City Mall Parking B 27": 6,
+          "Retail Boulevard Parking C 80": 6,
+          "City Mall Parking Lot 30": 6
+        }
+      },
+      "parking_type": {
+        "top_label": "garage",
+        "top_ratio": 0.5126,
+        "unique_values": 3,
+        "distribution": {
+          "garage": 5126,
+          "surface": 4090,
+          "street": 784
+        }
+      },
+      "parking_zone": {
+        "top_label": "mall_district",
+        "top_ratio": 0.1255,
+        "unique_values": 10,
+        "distribution": {
+          "mall_district": 1255,
+          "downtown_core": 1219,
+          "office_district": 1046,
+          "shopping_corridor": 1039,
+          "university_zone": 1005,
+          "hospital_zone": 968,
+          "transit_hub": 965,
+          "airport_zone": 928,
+          "event_zone": 791,
+          "residential_zone": 784
+        }
+      },
+      "city": {
+        "top_label": "San Francisco",
+        "top_ratio": 0.4158,
+        "unique_values": 5,
+        "distribution": {
+          "San Francisco": 4158,
+          "San Jose": 2046,
+          "Oakland": 2007,
+          "Berkeley": 1005,
+          "Palo Alto": 784
+        }
+      },
+      "season": {
+        "top_label": "summer",
+        "top_ratio": 0.261,
+        "unique_values": 4,
+        "distribution": {
+          "summer": 2610,
+          "spring": 2480,
+          "winter": 2475,
+          "autumn": 2435
+        }
+      },
+      "weather_condition": {
+        "top_label": "clear",
+        "top_ratio": 0.3561,
+        "unique_values": 6,
+        "distribution": {
+          "clear": 3561,
+          "cloudy": 2823,
+          "rainy": 1809,
+          "windy": 772,
+          "foggy": 520,
+          "stormy": 515
+        }
+      },
+      "event_type": {
+        "top_label": "none",
+        "top_ratio": 0.8242,
+        "unique_values": 9,
+        "distribution": {
+          "none": 8242,
+          "community": 359,
+          "airport_peak": 329,
+          "conference": 221,
+          "sports": 204,
+          "retail_sale": 190,
+          "concert": 181,
+          "festival": 169,
+          "religious": 105
+        }
+      },
+      "vehicle_type": {
+        "top_label": "sedan",
+        "top_ratio": 0.3962,
+        "unique_values": 5,
+        "distribution": {
+          "sedan": 3962,
+          "compact": 2217,
+          "suv": 2016,
+          "ev": 1328,
+          "motorcycle": 477
+        }
+      },
+      "covered_parking": {
+        "top_label": "True",
+        "top_ratio": 0.9216,
+        "unique_values": 2,
+        "distribution": {
+          "True": 9216,
+          "False": 784
+        }
+      },
+      "ev_charging": {
+        "top_label": "False",
+        "top_ratio": 0.613,
+        "unique_values": 2,
+        "distribution": {
+          "False": 6130,
+          "True": 3870
+        }
+      },
+      "accessibility": {
+        "top_label": "True",
+        "top_ratio": 0.5323,
+        "unique_values": 2,
+        "distribution": {
+          "True": 5323,
+          "False": 4677
+        }
+      },
+      "weekend": {
+        "top_label": "False",
+        "top_ratio": 0.7184,
+        "unique_values": 2,
+        "distribution": {
+          "False": 7184,
+          "True": 2816
+        }
+      },
+      "holiday": {
+        "top_label": "False",
+        "top_ratio": 0.9776,
+        "unique_values": 2,
+        "distribution": {
+          "False": 9776,
+          "True": 224
+        }
+      },
+      "peak_hour": {
+        "top_label": "False",
+        "top_ratio": 0.7054,
+        "unique_values": 2,
+        "distribution": {
+          "False": 7054,
+          "True": 2946
+        }
+      },
+      "nearby_event": {
+        "top_label": "False",
+        "top_ratio": 0.8242,
+        "unique_values": 2,
+        "distribution": {
+          "False": 8242,
+          "True": 1758
+        }
+      },
+      "ev_vehicle": {
+        "top_label": "False",
+        "top_ratio": 0.7564,
+        "unique_values": 2,
+        "distribution": {
+          "False": 7564,
+          "True": 2436
+        }
+      }
+    },
+    "feature_classification": {
+      "numeric": [
+        "latitude",
+        "longitude",
+        "capacity",
+        "occupied_slots",
+        "available_slots",
+        "parking_cost",
+        "security_rating",
+        "hour",
+        "minute",
+        "day",
+        "week",
+        "month",
+        "traffic_density",
+        "average_speed",
+        "road_congestion",
+        "eta",
+        "distance",
+        "walking_distance",
+        "temperature",
+        "humidity",
+        "rainfall",
+        "wind_speed",
+        "expected_crowd",
+        "event_distance",
+        "historical_occupancy",
+        "average_daily_occupancy",
+        "weekly_occupancy",
+        "monthly_occupancy",
+        "preferred_distance",
+        "preferred_cost",
+        "predicted_occupancy",
+        "occupancy_percentage",
+        "availability_probability"
+      ],
+      "categorical": [
+        "record_id",
+        "parking_id",
+        "parking_name",
+        "parking_type",
+        "parking_zone",
+        "city",
+        "season",
+        "weather_condition",
+        "event_type",
+        "vehicle_type"
+      ],
+      "boolean": [
+        "covered_parking",
+        "ev_charging",
+        "accessibility",
+        "weekend",
+        "holiday",
+        "peak_hour",
+        "nearby_event",
+        "ev_vehicle"
+      ],
+      "datetime": [
+        "timestamp"
+      ],
+      "target": [
+        "predicted_occupancy",
+        "occupancy_percentage",
+        "availability_probability"
+      ],
+      "derived": [
+        "timestamp",
+        "hour",
+        "minute",
+        "day",
+        "week",
+        "month",
+        "season",
+        "weekend",
+        "holiday",
+        "peak_hour",
+        "traffic_density",
+        "road_congestion",
+        "eta",
+        "distance",
+        "walking_distance",
+        "historical_occupancy",
+        "average_daily_occupancy",
+        "weekly_occupancy",
+        "monthly_occupancy",
+        "predicted_occupancy",
+        "occupancy_percentage",
+        "availability_probability"
+      ]
+    }
+  },
+  "recommendations": {
+    "target_recommendation": {
+      "primary_target": "availability_probability",
+      "secondary_target": "occupancy_percentage",
+      "target_type": "regression",
+      "reason": "The dataset contains a continuous availability score that is suitable for supervised prediction without requiring label creation."
+    },
+    "features_to_remove": [
+      "record_id",
+      "parking_id",
+      "parking_name",
+      "predicted_occupancy",
+      "occupancy_percentage"
+    ],
+    "features_to_encode": [
+      "parking_type",
+      "parking_zone",
+      "city",
+      "season",
+      "weather_condition",
+      "event_type",
+      "vehicle_type"
+    ],
+    "features_to_scale": [
+      "latitude",
+      "longitude",
+      "capacity",
+      "occupied_slots",
+      "available_slots",
+      "parking_cost",
+      "security_rating",
+      "hour",
+      "minute",
+      "day",
+      "week",
+      "month",
+      "traffic_density",
+      "average_speed",
+      "road_congestion",
+      "eta",
+      "distance",
+      "walking_distance",
+      "temperature",
+      "humidity",
+      "rainfall",
+      "wind_speed",
+      "expected_crowd",
+      "event_distance",
+      "historical_occupancy",
+      "average_daily_occupancy",
+      "weekly_occupancy",
+      "monthly_occupancy",
+      "preferred_distance",
+      "preferred_cost",
+      "predicted_occupancy",
+      "occupancy_percentage"
+    ],
+    "features_to_normalize": [
+      "parking_cost",
+      "eta",
+      "distance",
+      "walking_distance",
+      "rainfall",
+      "expected_crowd",
+      "event_distance",
+      "preferred_cost"
+    ],
+    "derived_feature_suggestions": [
+      "occupancy_utilization = occupied_slots / capacity",
+      "free_space_ratio = available_slots / capacity",
+      "cost_per_km = parking_cost / max(distance, 0.1)",
+      "event_pressure = expected_crowd / max(event_distance, 0.1)",
+      "travel_efficiency = average_speed / max(eta, 1.0)",
+      "weather_severity = rainfall + wind_speed + humidity",
+      "congestion_load = traffic_density * road_congestion",
+      "parking_density = occupied_slots / max(capacity, 1)"
+    ],
+    "time_feature_suggestions": [
+      "day_of_week",
+      "is_weekend",
+      "is_holiday",
+      "is_peak_hour",
+      "hour_sin",
+      "hour_cos",
+      "month_sin",
+      "month_cos",
+      "rolling_7d_mean_occupancy",
+      "rolling_7d_std_occupancy"
+    ],
+    "rolling_feature_suggestions": [
+      "7-day rolling mean of occupancy by parking_id",
+      "7-day rolling standard deviation of occupancy by parking_zone",
+      "30-day rolling mean of availability_probability by city"
+    ],
+    "interaction_feature_suggestions": [
+      "traffic_density x rainfall",
+      "traffic_density x road_congestion",
+      "nearby_event x expected_crowd",
+      "parking_cost x distance",
+      "eta x traffic_density",
+      "weekend x parking_zone",
+      "holiday x peak_hour",
+      "temperature x humidity"
+    ],
+    "top_correlated_features": [
+      {
+        "feature": "occupancy_percentage",
+        "correlation": -0.9168341054314685,
+        "abs_correlation": 0.9168341054314685
+      },
+      {
+        "feature": "historical_occupancy",
+        "correlation": -0.8554102866647366,
+        "abs_correlation": 0.8554102866647366
+      },
+      {
+        "feature": "average_daily_occupancy",
+        "correlation": -0.8445270491530709,
+        "abs_correlation": 0.8445270491530709
+      },
+      {
+        "feature": "weekly_occupancy",
+        "correlation": -0.8408621543767006,
+        "abs_correlation": 0.8408621543767006
+      },
+      {
+        "feature": "monthly_occupancy",
+        "correlation": -0.8237850035361333,
+        "abs_correlation": 0.8237850035361333
+      },
+      {
+        "feature": "traffic_density",
+        "correlation": -0.8188658366298781,
+        "abs_correlation": 0.8188658366298781
+      },
+      {
+        "feature": "road_congestion",
+        "correlation": -0.7699159743362373,
+        "abs_correlation": 0.7699159743362373
+      },
+      {
+        "feature": "average_speed",
+        "correlation": 0.6742500153323668,
+        "abs_correlation": 0.6742500153323668
+      },
+      {
+        "feature": "eta",
+        "correlation": -0.41967611708977226,
+        "abs_correlation": 0.41967611708977226
+      },
+      {
+        "feature": "predicted_occupancy",
+        "correlation": -0.4055484555450487,
+        "abs_correlation": 0.4055484555450487
+      }
+    ],
+    "recommended_algorithms": [
+      "HistGradientBoostingRegressor",
+      "RandomForestRegressor",
+      "GradientBoostingRegressor",
+      "ExtraTreesRegressor",
+      "XGBoostRegressor or LightGBMRegressor when available",
+      "CatBoostRegressor for mixed categorical and numeric features"
+    ]
+  },
+  "plot_files": {
+    "Histogram": "C:\\Users\\AVRADEEP\\OneDrive\\Desktop\\ParkSense-AI\\ml\\visualizations\\histograms.png",
+    "Box Plot": "C:\\Users\\AVRADEEP\\OneDrive\\Desktop\\ParkSense-AI\\ml\\visualizations\\box_plots.png",
+    "Correlation Heatmap": "C:\\Users\\AVRADEEP\\OneDrive\\Desktop\\ParkSense-AI\\ml\\visualizations\\correlation_heatmap.png",
+    "Scatter Plot": "C:\\Users\\AVRADEEP\\OneDrive\\Desktop\\ParkSense-AI\\ml\\visualizations\\scatter_plots.png",
+    "Pair Plot": "C:\\Users\\AVRADEEP\\OneDrive\\Desktop\\ParkSense-AI\\ml\\visualizations\\pair_plot.png",
+    "Violin Plot": "C:\\Users\\AVRADEEP\\OneDrive\\Desktop\\ParkSense-AI\\ml\\visualizations\\violin_plot.png",
+    "Count Plot": "C:\\Users\\AVRADEEP\\OneDrive\\Desktop\\ParkSense-AI\\ml\\visualizations\\count_plot.png",
+    "Distribution Plot": "C:\\Users\\AVRADEEP\\OneDrive\\Desktop\\ParkSense-AI\\ml\\visualizations\\distribution_plot.png",
+    "Time Series Plot": "C:\\Users\\AVRADEEP\\OneDrive\\Desktop\\ParkSense-AI\\ml\\visualizations\\time_series_plot.png",
+    "Feature Correlation Matrix": "C:\\Users\\AVRADEEP\\OneDrive\\Desktop\\ParkSense-AI\\ml\\visualizations\\feature_correlation_matrix.png"
+  }
+}
