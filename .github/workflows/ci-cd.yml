@@ -41,6 +41,7 @@ jobs:
         env:
           DATABASE_URL: postgresql+psycopg://postgres:postgres_test_password@localhost:5432/parksense_ai_test
           JWT_SECRET_KEY: test-secret-key-must-be-long-enough-32-chars
+          ACCESS_TOKEN_EXPIRE_MINUTES: 60
         run: |
           cd backend
           python -m pytest tests/ -v
