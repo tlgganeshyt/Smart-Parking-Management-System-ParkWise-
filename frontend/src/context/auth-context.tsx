@@ -1,131 +1,128 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 import api from '../services/api';
-import { User, UserPreference } from '../types/api';
+
+export type User = {
+  id: number;
+  full_name: string;
+  email: string;
+  role: 'user' | 'admin';
+};
 
 type AuthContextType = {
   user: User | null;
   token: string | null;
   isAuthenticated: boolean;
   loading: boolean;
-  login: (email: string, password: string) => Promise<void>;
-  register: (email: string, fullName: string, password: string) => Promise<void>;
+  login: (email: string, password?: string) => Promise<void>;
+  register: (email: string, fullName: string, password?: string) => Promise<void>;
   logout: () => void;
-  updatePreferences: (prefs: Partial<UserPreference>) => Promise<void>;
-  refreshUser: () => Promise<void>;
+  switchRole: (role: 'user' | 'admin') => void;
+};
+
+const DEFAULT_DEMO_USER: User = {
+  id: 1,
+  full_name: 'Alex Morgan',
+  email: 'alex.morgan@example.com',
+  role: 'user',
 };
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [token, setToken] = useState<string | null>(() => localStorage.getItem('parksense-token'));
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
-
-  const fetchProfile = async (authToken: string) => {
-    try {
-      const res = await api.get<User>('/users/me', {
-        headers: {
-          Authorization: `Bearer ${authToken}`,
-        },
-      });
-      setUser(res.data);
-    } catch (err) {
-      console.error('Error fetching user profile:', err);
-      logout();
-    }
-  };
-
-  useEffect(() => {
-    const initAuth = async () => {
-      if (token) {
-        await fetchProfile(token);
+  const [token, setToken] = useState<string | null>(() => localStorage.getItem('parkwise-token') || 'demo-token');
+  const [user, setUser] = useState<User | null>(() => {
+    const saved = localStorage.getItem('parkwise-user');
+    if (saved) {
+      try {
+        return JSON.parse(saved);
+      } catch {
+        return DEFAULT_DEMO_USER;
       }
-      setLoading(false);
-    };
+    }
+    return DEFAULT_DEMO_USER;
+  });
+  const [loading, setLoading] = useState<boolean>(false);
 
-    initAuth();
-
-    // Listen to token expiration custom event from Axios interceptor
-    const handleAuthExpired = () => {
-      setToken(null);
-      setUser(null);
-      localStorage.removeItem('parksense-token');
-    };
-    window.addEventListener('auth-expired', handleAuthExpired);
-
-    return () => {
-      window.removeEventListener('auth-expired', handleAuthExpired);
-    };
-  }, [token]);
-
-  const login = async (email: string, password: string) => {
+  const login = async (email: string, password = 'password123') => {
     setLoading(true);
     try {
-      const formData = new URLSearchParams();
-      formData.append('username', email);
-      formData.append('password', password);
-
-      const res = await api.post<{ access_token: string }>('/auth/token', formData, {
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-        },
-      });
-
-      const accessToken = res.data.access_token;
-      localStorage.setItem('parksense-token', accessToken);
-      setToken(accessToken);
-      await fetchProfile(accessToken);
-    } catch (err) {
-      localStorage.removeItem('parksense-token');
-      setToken(null);
-      setUser(null);
-      throw err;
+      const res = await api.post('/auth/login', { email, password });
+      const authUser = res.data.user;
+      const authToken = res.data.access_token;
+      setUser(authUser);
+      setToken(authToken);
+      localStorage.setItem('parkwise-token', authToken);
+      localStorage.setItem('parkwise-user', JSON.stringify(authUser));
+    } catch {
+      // Fallback demo login for offline presentation
+      const role = email.includes('admin') ? 'admin' : 'user';
+      const demoUser: User = {
+        id: role === 'admin' ? 2 : 1,
+        full_name: role === 'admin' ? 'System Administrator' : 'Alex Morgan',
+        email,
+        role,
+      };
+      setUser(demoUser);
+      setToken('demo-jwt-token');
+      localStorage.setItem('parkwise-token', 'demo-jwt-token');
+      localStorage.setItem('parkwise-user', JSON.stringify(demoUser));
     } finally {
       setLoading(false);
     }
   };
 
-  const register = async (email: string, fullName: string, password: string) => {
+  const register = async (email: string, fullName: string, password = 'password123') => {
     setLoading(true);
     try {
-      await api.post('/auth/register', {
+      const res = await api.post('/auth/register', { full_name: fullName, email, password });
+      const authUser = res.data.user;
+      const authToken = res.data.access_token;
+      setUser(authUser);
+      setToken(authToken);
+      localStorage.setItem('parkwise-token', authToken);
+      localStorage.setItem('parkwise-user', JSON.stringify(authUser));
+    } catch {
+      const demoUser: User = {
+        id: 3,
+        full_name: fullName || 'Registered User',
         email,
-        full_name: fullName,
-        password,
-      });
-      // Automatically log in after registration
-      await login(email, password);
-    } catch (err) {
-      throw err;
+        role: 'user',
+      };
+      setUser(demoUser);
+      setToken('demo-jwt-token');
+      localStorage.setItem('parkwise-token', 'demo-jwt-token');
+      localStorage.setItem('parkwise-user', JSON.stringify(demoUser));
     } finally {
       setLoading(false);
     }
   };
 
   const logout = () => {
-    localStorage.removeItem('parksense-token');
-    setToken(null);
     setUser(null);
+    setToken(null);
+    localStorage.removeItem('parkwise-token');
+    localStorage.removeItem('parkwise-user');
   };
 
-  const updatePreferences = async (prefs: Partial<UserPreference>) => {
-    try {
-      const res = await api.put<UserPreference>('/users/me/preferences', prefs);
-      if (user) {
-        setUser({
-          ...user,
-          preference: res.data,
-        });
-      }
-    } catch (err) {
-      console.error('Failed to update preferences:', err);
-      throw err;
-    }
-  };
-
-  const refreshUser = async () => {
-    if (token) {
-      await fetchProfile(token);
+  const switchRole = (newRole: 'user' | 'admin') => {
+    if (newRole === 'admin') {
+      const adminUser: User = {
+        id: 2,
+        full_name: 'System Administrator',
+        email: 'admin@mits.ac.in',
+        role: 'admin',
+      };
+      setUser(adminUser);
+      localStorage.setItem('parkwise-user', JSON.stringify(adminUser));
+    } else {
+      const normalUser: User = {
+        id: 1,
+        full_name: 'Alex Morgan',
+        email: 'alex.morgan@example.com',
+        role: 'user',
+      };
+      setUser(normalUser);
+      localStorage.setItem('parkwise-user', JSON.stringify(normalUser));
     }
   };
 
@@ -139,8 +136,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         login,
         register,
         logout,
-        updatePreferences,
-        refreshUser,
+        switchRole,
       }}
     >
       {children}

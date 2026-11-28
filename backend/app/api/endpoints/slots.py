@@ -1,52 +1,68 @@
-from typing import List
-
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database.session import get_db
-from app.schemas.slot import SlotCreate, SlotUpdate, SlotResponse
-from app.services.parking_service import ParkingService
+from app.models.slot import ParkingSlot
 
 router = APIRouter()
-parking_service = ParkingService()
 
 
-@router.post('', response_model=SlotResponse, status_code=status.HTTP_201_CREATED, summary='Create a new parking slot')
-async def create_slot(
-    slot_in: SlotCreate,
-    db: AsyncSession = Depends(get_db)
-) -> SlotResponse:
-    return await parking_service.create_slot(db, slot_in)
+class SlotUpdate(BaseModel):
+    is_occupied: bool | None = None
+    status: str | None = None
+    congestion_level: str | None = None
 
 
-@router.get('/{id}', response_model=SlotResponse, summary='Fetch a specific parking slot by ID')
-async def get_slot(
-    id: str,
-    db: AsyncSession = Depends(get_db)
-) -> SlotResponse:
-    return await parking_service.get_slot(db, id)
+@router.get('/')
+async def list_slots(facility_id: int | None = None, db: AsyncSession = Depends(get_db)):
+    query = select(ParkingSlot)
+    if facility_id:
+        query = query.where(ParkingSlot.facility_id == facility_id)
+    result = await db.execute(query)
+    slots = result.scalars().all()
+    return [
+        {
+            'id': s.id,
+            'facility_id': s.facility_id,
+            'slot_code': s.slot_code,
+            'slot_type': s.slot_type,
+            'slot_length': s.slot_length,
+            'slot_width': s.slot_width,
+            'is_electric_charging': s.is_electric_charging,
+            'is_accessible': s.is_accessible,
+            'is_occupied': s.is_occupied,
+            'congestion_level': s.congestion_level,
+            'distance_to_destination': s.distance_to_destination,
+            'status': s.status,
+            'dimensions': f'{s.slot_length} x {s.slot_width} m',
+            'features': (
+                ('EV charging, ' if s.is_electric_charging else '') +
+                ('Accessible, ' if s.is_accessible else '') +
+                (f'{s.congestion_level.capitalize()} congestion, ' if s.congestion_level else '')
+            ).strip(', ') or 'Standard',
+        }
+        for s in slots
+    ]
 
 
-@router.get('/lot/{lot_id}', response_model=List[SlotResponse], summary='List active parking slots inside a lot')
-async def list_slots_in_lot(
-    lot_id: str,
-    db: AsyncSession = Depends(get_db)
-) -> List[SlotResponse]:
-    return await parking_service.list_slots_in_lot(db, lot_id)
+@router.patch('/{slot_id}')
+async def update_slot(slot_id: int, data: SlotUpdate, db: AsyncSession = Depends(get_db)):
+    result = await db.execute(select(ParkingSlot).where(ParkingSlot.id == slot_id))
+    slot = result.scalars().first()
+    if not slot:
+        raise HTTPException(status_code=404, detail='Slot not found')
 
+    if data.is_occupied is not None:
+        slot.is_occupied = data.is_occupied
+        slot.status = 'occupied' if data.is_occupied else 'available'
+    if data.status is not None:
+        slot.status = data.status
+        slot.is_occupied = (data.status == 'occupied')
+    if data.congestion_level is not None:
+        slot.congestion_level = data.congestion_level
 
-@router.put('/{id}', response_model=SlotResponse, summary='Update an existing parking slot')
-async def update_slot(
-    id: str,
-    slot_in: SlotUpdate,
-    db: AsyncSession = Depends(get_db)
-) -> SlotResponse:
-    return await parking_service.update_slot(db, id, slot_in)
-
-
-@router.delete('/{id}', response_model=SlotResponse, summary='Soft delete a parking slot')
-async def delete_slot(
-    id: str,
-    db: AsyncSession = Depends(get_db)
-) -> SlotResponse:
-    return await parking_service.delete_slot(db, id)
+    await db.commit()
+    await db.refresh(slot)
+    return {'message': 'Slot updated successfully', 'slot_id': slot.id, 'status': slot.status}

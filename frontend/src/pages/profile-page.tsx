@@ -1,238 +1,109 @@
-import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { User, Shield, Key, Sliders, IndianRupee, Footprints, AlertCircle, CheckCircle2 } from 'lucide-react';
-
 import { AppLayout } from '../components/layout/app-layout';
-import { Card } from '../components/ui/card';
-import { Badge } from '../components/ui/badge';
-import { Input } from '../components/ui/input';
-import { PrimaryButton } from '../components/ui/button';
 import { useAuth } from '../context/auth-context';
 
 export function ProfilePage() {
-  const { user, updatePreferences } = useAuth();
-
-  // Form states
-  const [preferredParkingType, setPreferredParkingType] = useState<'garage' | 'surface' | 'street'>('garage');
-  const [maxPrice, setMaxPrice] = useState('10.0');
-  const [maxWalkingDistanceM, setMaxWalkingDistanceM] = useState('1000');
-  const [requireEv, setRequireEv] = useState(false);
-  const [preferCovered, setPreferCovered] = useState(false);
-  const [requireAccessible, setRequireAccessible] = useState(false);
-
-  const [saving, setSaving] = useState(false);
-  const [success, setSuccess] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  // Load preferences from context
-  useEffect(() => {
-    if (user?.preference) {
-      const pref = user.preference;
-      setPreferredParkingType(pref.preferred_parking_type);
-      setMaxPrice(pref.max_price ? Math.round(pref.max_price * 83).toString() : '830');
-      setMaxWalkingDistanceM(pref.max_walking_distance_m.toString());
-      setRequireEv(pref.require_ev);
-      setPreferCovered(pref.prefer_covered);
-      setRequireAccessible(pref.require_accessible);
-    }
-  }, [user]);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSaving(true);
-    setSuccess(false);
-    setError(null);
-
-    const payload = {
-      preferred_parking_type: preferredParkingType,
-      max_price: parseFloat(maxPrice) / 83.0,
-      max_walking_distance_m: parseFloat(maxWalkingDistanceM),
-      require_ev: requireEv,
-      prefer_covered: preferCovered,
-      require_accessible: requireAccessible,
-    };
-
-    try {
-      await updatePreferences(payload);
-      setSuccess(true);
-      setTimeout(() => setSuccess(false), 3000);
-    } catch (err) {
-      console.error(err);
-      setError('Failed to update operator preferences. Ensure database is running.');
-    } finally {
-      setSaving(false);
-    }
-  };
+  const { user } = useAuth();
 
   return (
     <AppLayout>
-      <div className="space-y-6">
-        {/* Header */}
-        <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
-          <div>
-            <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">Operator Profile</h2>
-            <p className="mt-3 max-w-3xl text-base leading-7 text-[rgb(var(--muted))]">
-              Manage your operator account credentials and configure default AI recommendations parameters.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Badge variant="info">User Core Profile</Badge>
-            <Badge variant="success">Online</Badge>
+      <div className="space-y-8">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Capstone Project & Profile</h1>
+          <p className="text-sm text-slate-500 mt-0.5">
+            Academic report verification and authenticated user credentials
+          </p>
+        </div>
+
+        {/* User Account Card */}
+        <div className="rounded-2xl bg-white p-8 shadow-sm border border-slate-100">
+          <h2 className="text-lg font-bold text-slate-900 mb-4">Active User Profile</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
+            <div>
+              <p className="text-xs font-semibold text-slate-500">Full Name</p>
+              <p className="text-base font-bold text-slate-900 mt-1">{user?.full_name || 'Alex Morgan'}</p>
+            </div>
+            <div>
+              <p className="text-xs font-semibold text-slate-500">Email Address</p>
+              <p className="text-base font-bold text-slate-900 mt-1">{user?.email || 'alex.morgan@example.com'}</p>
+            </div>
+            <div>
+              <p className="text-xs font-semibold text-slate-500">System Role</p>
+              <span className="inline-block mt-1 rounded-full bg-blue-100 text-blue-800 px-3 py-0.5 text-xs font-bold uppercase">
+                {user?.role || 'user'}
+              </span>
+            </div>
           </div>
         </div>
 
-        {/* Profile Split Grid */}
-        <div className="grid gap-6 xl:grid-cols-[380px_1fr] xl:items-start">
-          {/* Identity Card */}
-          <div className="space-y-6">
-            <Card className="p-6 text-center">
-              <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-slate-900 border border-white/5 text-[rgb(var(--secondary))]">
-                <User className="h-10 w-10" />
-              </div>
-              <h3 className="mt-4 text-xl font-bold text-white">{user?.full_name || 'ParkSense Operator'}</h3>
-              <p className="text-xs text-[rgb(var(--muted))] mt-1">{user?.email}</p>
-              
-              <div className="mt-4 flex items-center justify-center gap-2">
-                <Badge variant={user?.is_admin ? 'info' : 'default'}>
-                  {user?.is_admin ? 'Administrator' : 'Premium Analyst'}
-                </Badge>
-                <Badge variant="success">Active</Badge>
-              </div>
-
-              <div className="mt-6 border-t border-white/5 pt-4 text-left text-xs text-[rgb(var(--muted))] space-y-2">
-                <div className="flex justify-between">
-                  <span>Operator ID:</span>
-                  <span className="text-white font-mono">{user?.id}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Authorized scopes:</span>
-                  <span className="text-white">Write allocations, predictions, read maps</span>
-                </div>
-              </div>
-            </Card>
-
-            <Card className="p-5 space-y-3">
-              <h4 className="font-semibold text-white flex items-center gap-2 text-sm">
-                <Shield className="h-4 w-4 text-[rgb(var(--secondary))]" /> Security Details
-              </h4>
-              <p className="text-xs text-[rgb(var(--muted))] leading-relaxed">
-                Your credentials are encrypted using bcrypt hashing logic on the FastAPI database repository. Token validity is 60 minutes.
-              </p>
-            </Card>
+        {/* Capstone Project Bonafide Report Card */}
+        <div className="rounded-2xl bg-white p-8 shadow-sm border border-slate-100 space-y-6">
+          <div className="border-b border-slate-100 pb-4 text-center">
+            <span className="text-xs font-bold uppercase tracking-widest text-blue-600">
+              Department of Computer Science & Engineering
+            </span>
+            <h2 className="text-xl font-black text-slate-900 mt-1">
+              MADANAPALLE INSTITUTE OF TECHNOLOGY & SCIENCE
+            </h2>
+            <p className="text-xs text-slate-500">
+              (UGC – Autonomous, Affiliated to JNTUA, Ananthapuramu) • Angallu, Madanapalle – 517335
+            </p>
           </div>
 
-          {/* Preferences Configuration Form */}
-          <Card className="p-6">
-            <h3 className="text-lg font-semibold text-white border-b border-white/5 pb-3 flex items-center gap-2">
-              <Sliders className="h-5 w-5 text-indigo-400" /> Default Telemetry Preferences
+          <div className="rounded-xl border border-blue-100 bg-blue-50/50 p-6 text-center">
+            <p className="text-xs font-bold text-blue-900 uppercase tracking-wider">CAPSTONE PROJECT REPORT</p>
+            <h3 className="text-lg font-black text-slate-900 mt-1">
+              Smart Parking Management System
             </h3>
-            
-            <form onSubmit={handleSubmit} className="mt-6 space-y-6">
-              {success && (
-                <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/8 px-4 py-3 text-sm text-emerald-400 flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4" /> Preferences updated successfully!
-                </div>
-              )}
+            <p className="text-xs text-slate-600 mt-1">
+              An AI-Based Intelligent Parking Allocation and Dynamic Path Optimization System
+            </p>
+          </div>
 
-              {error && (
-                <div className="rounded-2xl border border-red-500/20 bg-red-500/8 px-4 py-3 text-sm text-red-400 flex items-center gap-2">
-                  <AlertCircle className="h-4 w-4" /> {error}
-                </div>
-              )}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+            {/* Team Members */}
+            <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-5">
+              <h4 className="text-xs font-bold uppercase text-slate-500 tracking-wider mb-3">
+                Submitted By (Team Members)
+              </h4>
+              <ul className="space-y-2 text-sm text-slate-800 font-semibold">
+                <li className="flex justify-between border-b border-slate-200/50 pb-1.5">
+                  <span>G. ESWAR</span>
+                  <span className="font-mono text-slate-500">24691A05B3</span>
+                </li>
+                <li className="flex justify-between border-b border-slate-200/50 pb-1.5">
+                  <span>P. GANESH</span>
+                  <span className="font-mono text-slate-500">24691A05C4</span>
+                </li>
+                <li className="flex justify-between border-b border-slate-200/50 pb-1.5">
+                  <span>T. GANESH</span>
+                  <span className="font-mono text-slate-500">24691A05C5</span>
+                </li>
+                <li className="flex justify-between">
+                  <span>V. GANESH</span>
+                  <span className="font-mono text-slate-500">24691A05C6</span>
+                </li>
+              </ul>
+            </div>
 
-              <div className="grid gap-6 sm:grid-cols-2">
-                <div className="space-y-1.5">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-[rgb(var(--muted))]">Preferred Parking Structure</label>
-                  <select
-                    value={preferredParkingType}
-                    onChange={e => setPreferredParkingType(e.target.value as any)}
-                    className="block w-full rounded-2xl border border-white/8 bg-slate-900 px-4 py-3 text-sm text-white focus:border-[rgb(var(--secondary))] focus:ring-2 focus:ring-[rgb(var(--secondary)/0.18)] outline-none"
-                  >
-                    <option value="garage">Garage</option>
-                    <option value="surface">Surface Lot</option>
-                    <option value="street">Street Parking</option>
-                  </select>
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-[rgb(var(--muted))]">Max Cost (₹/hr)</label>
-                  <div className="relative">
-                    <span className="absolute inset-y-0 left-0 flex items-center pl-4 text-[rgb(var(--muted))]">
-                      <IndianRupee className="h-4 w-4" />
-                    </span>
-                    <Input
-                      required
-                      className="pl-11"
-                      type="number"
-                      step="any"
-                      value={maxPrice}
-                      onChange={e => setMaxPrice(e.target.value)}
-                    />
-                  </div>
-                </div>
-
-                <div className="space-y-1.5 sm:col-span-2">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-[rgb(var(--muted))]">Max Walking Distance (meters)</label>
-                  <div className="relative">
-                    <span className="absolute inset-y-0 left-0 flex items-center pl-4 text-[rgb(var(--muted))]">
-                      <Footprints className="h-4 w-4" />
-                    </span>
-                    <Input
-                      required
-                      className="pl-11"
-                      type="number"
-                      value={maxWalkingDistanceM}
-                      onChange={e => setMaxWalkingDistanceM(e.target.value)}
-                    />
-                  </div>
-                </div>
+            {/* Academic Supervision */}
+            <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-5 space-y-4">
+              <div>
+                <p className="text-xs font-bold uppercase text-slate-500 tracking-wider">Project Guide</p>
+                <p className="text-sm font-bold text-slate-900 mt-1">Mrs. M. Sri Lakshmi Preethi</p>
+                <p className="text-xs text-slate-500">Assistant Professor, Department of CSE</p>
               </div>
 
-              {/* Toggle constraints switches */}
-              <div className="pt-4 border-t border-white/5 space-y-4">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-indigo-400">Search Restrictions</h4>
-                
-                <div className="flex items-center gap-3">
-                  <input
-                    type="checkbox"
-                    id="requireEv"
-                    checked={requireEv}
-                    onChange={e => setRequireEv(e.target.checked)}
-                    className="rounded border-white/10 bg-slate-950 text-indigo-600 focus:ring-indigo-500"
-                  />
-                  <label htmlFor="requireEv" className="text-xs text-white">Require EV charging capabilities</label>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <input
-                    type="checkbox"
-                    id="requireAccessible"
-                    checked={requireAccessible}
-                    onChange={e => setRequireAccessible(e.target.checked)}
-                    className="rounded border-white/10 bg-slate-950 text-indigo-600 focus:ring-indigo-500"
-                  />
-                  <label htmlFor="requireAccessible" className="text-xs text-white">Require ADA accessibility slots</label>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <input
-                    type="checkbox"
-                    id="preferCovered"
-                    checked={preferCovered}
-                    onChange={e => setPreferCovered(e.target.checked)}
-                    className="rounded border-white/10 bg-slate-950 text-indigo-600 focus:ring-indigo-500"
-                  />
-                  <label htmlFor="preferCovered" className="text-xs text-white">Prefer covered structures</label>
-                </div>
+              <div>
+                <p className="text-xs font-bold uppercase text-slate-500 tracking-wider">Head of the Department</p>
+                <p className="text-sm font-bold text-slate-900 mt-1">Dr. M. Sreedevi</p>
+                <p className="text-xs text-slate-500">Professor & Head, Department of CSE</p>
               </div>
 
-              <div className="pt-4 border-t border-white/5 flex justify-end">
-                <PrimaryButton disabled={saving} type="submit">
-                  {saving ? 'Saving...' : 'Save Preferences'}
-                </PrimaryButton>
+              <div className="text-[11px] text-slate-400 border-t border-slate-200/50 pt-2">
+                Academic Year: 2025-2026 / 2026-2027 • B.Tech in Computer Science & Engineering
               </div>
-            </form>
-          </Card>
+            </div>
+          </div>
         </div>
       </div>
     </AppLayout>

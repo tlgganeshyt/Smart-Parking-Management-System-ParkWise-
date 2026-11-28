@@ -1,34 +1,30 @@
 import {
-  BarChart3,
-  BookMarked,
-  Building,
-  CarFront,
-  Gauge,
-  Heart,
-  Home,
-  MapPinned,
-  MessageSquareMore,
-  Settings,
+  Car,
+  CheckCircle2,
+  GitFork,
+  GraduationCap,
+  LayoutDashboard,
+  Navigation as NavigationIcon,
+  Search,
+  ShieldCheck,
   User,
 } from 'lucide-react';
 
 export type NavigationItem = {
   label: string;
   path: string;
-  icon: typeof Home;
+  icon: any;
+  badge?: string;
   hidden?: boolean;
 };
 
 export const sidebarNavigation: NavigationItem[] = [
-  { label: 'Dashboard', path: '/dashboard', icon: Home },
-  { label: 'Live Parking', path: '/live-parking', icon: CarFront },
-  { label: 'Smart Recommendation', path: '/smart-recommendation', icon: MessageSquareMore },
-  { label: 'Parking Map', path: '/parking-map', icon: MapPinned },
-  { label: 'Prediction Analytics', path: '/prediction-analytics', icon: BarChart3 },
-  { label: 'City Digital Twin', path: '/city-digital-twin', icon: Building },
-  { label: 'Parking History', path: '/parking-history', icon: BookMarked },
-  { label: 'Favorites', path: '/favorites', icon: Heart },
-  { label: 'Profile', path: '/profile', icon: User },
-  { label: 'Settings', path: '/settings', icon: Settings },
-  { label: 'Admin', path: '/admin', icon: Gauge, hidden: true },
+  { label: 'Overview', path: '/dashboard', icon: LayoutDashboard },
+  { label: 'My Vehicles', path: '/vehicles', icon: Car },
+  { label: 'Find Parking', path: '/find-parking', icon: Search },
+  { label: 'Reachability (BFS)', path: '/reachability', icon: GitFork, badge: 'AI' },
+  { label: 'Navigation (A*)', path: '/navigation', icon: NavigationIcon, badge: 'A*' },
+  { label: 'My Bookings', path: '/bookings', icon: CheckCircle2 },
+  { label: 'Admin Dashboard', path: '/admin', icon: ShieldCheck },
+  { label: 'Project Info', path: '/profile', icon: GraduationCap },
 ];

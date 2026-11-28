@@ -1,13 +1,8 @@
 import { useState, type ReactNode } from 'react';
-
-import { motion } from 'framer-motion';
-
-import { Footer } from './footer';
 import { Sidebar } from './sidebar';
 import { TopNavbar } from './top-navbar';
 import { useAuth } from '../../context/auth-context';
 import { LoginOverlay } from './login-overlay';
-import { LoadingSpinner } from '../ui/loading-spinner';
 
 type AppLayoutProps = {
   children: ReactNode;
@@ -20,10 +15,10 @@ export function AppLayout({ children }: AppLayoutProps) {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[rgb(var(--background))] text-white">
+      <div className="flex min-h-screen items-center justify-center bg-slate-900 text-white">
         <div className="flex flex-col items-center gap-3">
-          <LoadingSpinner />
-          <p className="text-sm text-[rgb(var(--muted))]">Verifying credentials...</p>
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-blue-500 border-t-transparent" />
+          <p className="text-sm text-slate-400">Loading ParkWise System...</p>
         </div>
       </div>
     );
@@ -34,28 +29,20 @@ export function AppLayout({ children }: AppLayoutProps) {
   }
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--background))] text-white">
+    <div className="min-h-screen bg-[#f4f6f9] text-slate-800">
       <div className="flex min-h-screen">
         <Sidebar
           collapsed={collapsed}
           mobileOpen={mobileSidebarOpen}
           onCloseMobile={() => setMobileSidebarOpen(false)}
-          onToggleCollapse={() => setCollapsed((currentCollapsed) => !currentCollapsed)}
+          onToggleCollapse={() => setCollapsed(!collapsed)}
         />
 
         <div className="flex min-w-0 flex-1 flex-col">
           <TopNavbar onMenuClick={() => setMobileSidebarOpen(true)} />
-
-          <motion.main
-            animate={{ opacity: 1, y: 0 }}
-            className="flex-1 overflow-y-auto px-4 py-6 md:px-6 lg:px-8"
-            initial={{ opacity: 0, y: 16 }}
-            transition={{ duration: 0.45, ease: 'easeOut' }}
-          >
-            <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-6">{children}</div>
-          </motion.main>
-
-          <Footer />
+          <main className="flex-1 p-6 md:p-8 lg:p-10 max-w-7xl w-full mx-auto">
+            {children}
+          </main>
         </div>
       </div>
     </div>

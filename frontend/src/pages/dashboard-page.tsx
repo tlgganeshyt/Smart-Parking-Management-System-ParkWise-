@@ -1,160 +1,162 @@
-import { useState, useEffect, useCallback } from 'react';
-import { motion } from 'framer-motion';
-
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { AppLayout } from '../components/layout/app-layout';
-import { Breadcrumb } from '../components/layout/breadcrumb';
-import { Badge } from '../components/ui/badge';
-import { Card } from '../components/ui/card';
-import { StatisticsGrid } from '../components/dashboard/statistics-grid';
-import { DashboardPanel } from '../components/dashboard/dashboard-panel';
-import { DashboardMapPreview } from '../components/dashboard/dashboard-map-preview';
-import { TelemetryChart } from '../components/dashboard/telemetry-chart';
-import { ToastNotification } from '../components/ui/toast';
 import api from '../services/api';
-import { LoadingSpinner } from '../components/ui/loading-spinner';
-import { useSlotWebSocket } from '../hooks/use-websocket';
 
 export function DashboardPage() {
-  const [lots, setLots] = useState<any[]>([]);
-  const [allocations, setAllocations] = useState<any[]>([]);
-  const [metadata, setMetadata] = useState<any>(null);
-  const [twinStats, setTwinStats] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-
-  const fetchDashboardData = useCallback(async () => {
-    try {
-      const [lotsRes, allocationsRes, metadataRes, statsRes] = await Promise.all([
-        api.get('/parking/lots'),
-        api.get('/parking/allocations/active'),
-        api.get('/predictions/metadata'),
-        api.get('/parking/digital-twin/stats')
-      ]);
-
-      setLots(lotsRes.data);
-      setAllocations(allocationsRes.data);
-      setMetadata(metadataRes.data);
-      setTwinStats(statsRes.data);
-    } catch (err) {
-      console.error('Error fetching dashboard data:', err);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    fetchDashboardData();
-  }, [fetchDashboardData]);
-
-  // Sync dashboard dynamically on any WebSocket slot change
-  useSlotWebSocket('*', () => {
-    fetchDashboardData();
+  const navigate = useNavigate();
+  const [destination, setDestination] = useState('Main Entrance / Building A');
+  const [selectedVehicle, setSelectedVehicle] = useState('Blue Toyota Corolla • Car');
+  const [metrics, setMetrics] = useState({
+    active_bookings: 1,
+    registered_vehicles: 2,
+    available_spaces: 48,
+    avg_walking_distance: '120 m',
   });
 
-  if (loading) {
-    return (
-      <AppLayout>
-        <div className="flex min-h-[400px] items-center justify-center">
-          <div className="flex flex-col items-center gap-3">
-            <LoadingSpinner />
-            <p className="text-sm text-[rgb(var(--muted))]">Aggregating telemetry streams...</p>
-          </div>
-        </div>
-      </AppLayout>
-    );
-  }
-
-  // Live aggregated metrics
-  const totalCapacity = twinStats?.total_slots || lots.reduce((acc, lot) => acc + (lot.capacity || 0), 0);
-  const occupiedCount = twinStats?.occupied_slots || allocations.length;
-  const averageOccupancy = twinStats?.average_occupancy || (totalCapacity > 0 ? (occupiedCount / totalCapacity) * 100 : 0);
-  
-  // Model stats
-  const recommendationAccuracy = metadata?.validation_metrics?.r2 ? metadata.validation_metrics.r2 * 100 : 96.4;
-  const bestModelName = metadata?.best_model || 'CatBoostRegressor';
-  const predictionsCount = twinStats?.todays_predictions || (1248 + occupiedCount);
-  const estimatedFuelSaved = occupiedCount * 0.45; // 0.45L fuel saved per allocation
-
-  // Mock-live chart variations based on live data
-  const occupancyTrendData = [40, 55, 48, 62, 70, averageOccupancy > 0 ? averageOccupancy : 64, 72];
-  const predictionTimelineData = [35, 42, 50, 68, 75, 82, 90];
-  const parkingDemandData = [60, 75, 80, 50, 45, 60, 70];
-  const weeklyStatisticsData = [20, 30, 45, 55, 65, 80, 95];
+  useEffect(() => {
+    const fetchDashboardData = async () => {
+      try {
+        const slotsRes = await api.get('/slots/');
+        const slots = slotsRes.data;
+        const available = slots.filter((s: any) => !s.is_occupied).length;
+        if (available > 0) {
+          setMetrics((prev) => ({ ...prev, available_spaces: available }));
+        }
+      } catch (err) {
+        // Fallback default state matching Figure 4.3
+      }
+    };
+    fetchDashboardData();
+  }, []);
 
   return (
     <AppLayout>
-      <motion.div animate={{ opacity: 1 }} initial={{ opacity: 0 }} transition={{ duration: 0.35 }} className="space-y-6">
-        <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
-          <div>
-            <Breadcrumb items={[{ label: 'Dashboard' }]} />
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">Live parking command center</h2>
-            <p className="mt-3 max-w-3xl text-base leading-7 text-[rgb(var(--muted))]">
-              Real-time monitoring panel connected to ML predictions model <code className="text-indigo-400 font-semibold">{bestModelName}</code>.
+      <div className="space-y-8">
+        {/* Header */}
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Dashboard</h1>
+          <p className="text-sm text-slate-500 mt-0.5">Your parking activity at a glance</p>
+        </div>
+
+        {/* 4 Stat Cards matching Figure 4.3 */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="rounded-2xl border-l-4 border-l-blue-600 bg-white p-6 shadow-sm border border-slate-100">
+            <p className="text-xs font-bold tracking-wider text-slate-500 uppercase">ACTIVE BOOKINGS</p>
+            <p className="mt-2 text-3xl font-bold text-slate-900">{metrics.active_bookings}</p>
+            <p className="mt-1 text-xs text-slate-500">Upcoming reservation</p>
+          </div>
+
+          <div className="rounded-2xl border-l-4 border-l-teal-500 bg-white p-6 shadow-sm border border-slate-100">
+            <p className="text-xs font-bold tracking-wider text-slate-500 uppercase">REGISTERED VEHICLES</p>
+            <p className="mt-2 text-3xl font-bold text-slate-900">{metrics.registered_vehicles}</p>
+            <p className="mt-1 text-xs text-slate-500">Vehicles in your profile</p>
+          </div>
+
+          <div className="rounded-2xl border-l-4 border-l-emerald-500 bg-white p-6 shadow-sm border border-slate-100">
+            <p className="text-xs font-bold tracking-wider text-slate-500 uppercase">AVAILABLE SPACES</p>
+            <p className="mt-2 text-3xl font-bold text-slate-900">{metrics.available_spaces}</p>
+            <p className="mt-1 text-xs text-slate-500">Across selected facility</p>
+          </div>
+
+          <div className="rounded-2xl border-l-4 border-l-amber-500 bg-white p-6 shadow-sm border border-slate-100">
+            <p className="text-xs font-bold tracking-wider text-slate-500 uppercase">AVG. WALKING DISTANCE</p>
+            <p className="mt-2 text-3xl font-bold text-slate-900">{metrics.avg_walking_distance}</p>
+            <p className="mt-1 text-xs text-slate-500">For current recommendations</p>
+          </div>
+        </div>
+
+        {/* Main 2-Column Section matching Figure 4.3 */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          {/* Find a parking space card */}
+          <div className="lg:col-span-7 rounded-2xl bg-white p-8 shadow-sm border border-slate-100">
+            <h2 className="text-lg font-bold text-slate-900">Find a parking space</h2>
+            <p className="mt-1 text-xs text-slate-500 leading-relaxed">
+              Tell us where you are going and what your vehicle needs. ParkWise will compare eligible spaces and suggest a suitable option.
             </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Badge variant="success" className="bg-emerald-500/10 border-emerald-500/20 text-emerald-400">Telemetry Connected</Badge>
-          </div>
-        </div>
 
-        <ToastNotification
-          message={`ParkSense AI core APIs are healthy. Connected to PostgreSQL, WebSocket events, and active model ${bestModelName}.`}
-          title="Telemetry Streams Active"
-          variant="success"
-        />
+            <div className="mt-6 space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-slate-700">Destination</label>
+                <input
+                  type="text"
+                  value={destination}
+                  onChange={(e) => setDestination(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-500"
+                />
+              </div>
 
-        <StatisticsGrid
-          averageOccupancy={averageOccupancy}
-          estimatedFuelSaved={estimatedFuelSaved}
-          lotsCount={lots.length}
-          predictionsCount={predictionsCount}
-          recommendationAccuracy={recommendationAccuracy}
-        />
+              <div>
+                <label className="block text-xs font-semibold text-slate-700">Vehicle</label>
+                <select
+                  value={selectedVehicle}
+                  onChange={(e) => setSelectedVehicle(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-500"
+                >
+                  <option value="Blue Toyota Corolla • Car">Blue Toyota Corolla • Car (4.45 x 1.80m)</option>
+                  <option value="Nissan Leaf • Electric car">Nissan Leaf • Electric car (EV charging required)</option>
+                </select>
+              </div>
 
-        <div className="grid gap-6 xl:grid-cols-[1.6fr_0.8fr]">
-          <div className="space-y-6">
-            <DashboardMapPreview lots={lots} allocations={allocations} />
-
-            <div className="grid gap-6 lg:grid-cols-2">
-              <TelemetryChart 
-                data={occupancyTrendData} 
-                subtitle="Live occupancy changes over time across all parking lots." 
-                title="Occupancy Trend" 
-              />
-              <TelemetryChart 
-                data={predictionTimelineData} 
-                subtitle="ML predicted demand and occupancy throughout the current day." 
-                title="Prediction Timeline" 
-              />
-            </div>
-
-            <div className="grid gap-6 lg:grid-cols-2">
-              <TelemetryChart 
-                data={parkingDemandData} 
-                subtitle="Active demand variations categorized by geographic zone." 
-                title="Parking Demand" 
-              />
-              <TelemetryChart 
-                data={weeklyStatisticsData} 
-                subtitle="Weekly rollup statistics showcasing total successful space allocations." 
-                title="Weekly Statistics" 
-              />
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={() => navigate('/find-parking')}
+                  className="rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-blue-500/20 hover:bg-blue-700 transition"
+                >
+                  Find parking
+                </button>
+              </div>
             </div>
           </div>
 
-          <DashboardPanel
-            confidenceScore={94.8}
-            parkingRisk={averageOccupancy > 80 ? 'Critical' : averageOccupancy > 60 ? 'Medium' : 'Low'}
-            probabilityScore={100 - averageOccupancy}
-          />
-        </div>
+          {/* Recent activity card */}
+          <div className="lg:col-span-5 rounded-2xl bg-white p-8 shadow-sm border border-slate-100">
+            <h2 className="text-lg font-bold text-slate-900">Recent activity</h2>
 
-        <Card className="p-5">
-          <p className="text-sm text-[rgb(var(--muted))]">System Status Notes</p>
-          <p className="mt-3 text-base leading-8 text-[rgb(var(--muted))] text-sm">
-            Live telemetry charts and statistics are fed by active allocations and backend model metrics. WebSocket streams listen to slot occupancy changes in real time.
-          </p>
-        </Card>
-      </motion.div>
+            <div className="mt-6 space-y-5">
+              <div className="flex items-start gap-3.5">
+                <div className="h-9 w-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center font-bold text-xs shrink-0">
+                  ✓
+                </div>
+                <div className="flex-1">
+                  <div className="flex items-center justify-between">
+                    <p className="text-sm font-semibold text-slate-900">Parking recommendation</p>
+                    <span className="text-[11px] text-slate-400">10:42 AM</span>
+                  </div>
+                  <p className="text-xs text-slate-500 mt-0.5">Slot B-14 suggested (92/100 score)</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3.5">
+                <div className="h-9 w-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0">
+                  P
+                </div>
+                <div className="flex-1">
+                  <div className="flex items-center justify-between">
+                    <p className="text-sm font-semibold text-slate-900">Booking confirmed</p>
+                    <span className="text-[11px] text-slate-400">Yesterday</span>
+                  </div>
+                  <p className="text-xs text-slate-500 mt-0.5">Reservation #PK-2048 at Central Facility</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3.5">
+                <div className="h-9 w-9 rounded-xl bg-amber-500 text-white flex items-center justify-center font-bold text-xs shrink-0">
+                  🚗
+                </div>
+                <div className="flex-1">
+                  <div className="flex items-center justify-between">
+                    <p className="text-sm font-semibold text-slate-900">Vehicle updated</p>
+                    <span className="text-[11px] text-slate-400">Mon, 9:15 AM</span>
+                  </div>
+                  <p className="text-xs text-slate-500 mt-0.5">Toyota Corolla dimensions verified</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </AppLayout>
   );
 }

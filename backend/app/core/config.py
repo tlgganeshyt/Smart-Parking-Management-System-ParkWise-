@@ -18,22 +18,21 @@ else:
 
 
 class Settings(BaseSettings):
-    app_name: str = 'ParkSense AI'
+    app_name: str = 'ParkWise - Smart Parking Management System'
     environment: str = 'development'
     api_v1_prefix: str = '/api/v1'
 
-    # Required settings (no defaults, forces validation and fails fast if missing)
-    database_url: str
-    jwt_secret_key: str
-    access_token_expire_minutes: int
-
-    # Optional settings with sensible defaults
+    # Database and Auth settings with defaults for zero-configuration execution
+    database_url: str = 'sqlite:///./smart_parking.db'
+    jwt_secret_key: str = 'mits_smart_parking_jwt_secret_key_2026_secured'
+    access_token_expire_minutes: int = 1440
     jwt_algorithm: str = 'HS256'
 
-    # ML Model configuration paths (dynamically set based on PROJECT_ROOT)
-    model_path: str = str(PROJECT_ROOT / 'ml' / 'saved_models' / 'best_model.pkl')
-    preprocessor_path: str = str(PROJECT_ROOT / 'ml' / 'preprocessing' / 'preprocessor.pkl')
-    metadata_path: str = str(PROJECT_ROOT / 'ml' / 'saved_models' / 'model_metadata.json')
+    # Project metadata
+    institution: str = 'Madanapalle Institute of Technology & Science'
+    department: str = 'Computer Science & Engineering'
+    project_title: str = 'Smart Parking Management System'
+    guide: str = 'Mrs. M. Sri Lakshmi Preethi'
 
     # External APIs & Real-time Integration
     google_maps_api_key: str | None = None

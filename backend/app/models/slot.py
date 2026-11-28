@@ -1,38 +1,27 @@
-from __future__ import annotations
-
-from datetime import datetime
-from typing import List, TYPE_CHECKING
-
-from sqlalchemy import Boolean, DateTime, ForeignKey, String, func
+from datetime import datetime, timezone
+from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database.base import Base
-
-if TYPE_CHECKING:
-    from app.models.allocation import ParkingAllocation
-    from app.models.lot import ParkingLot
 
 
 class ParkingSlot(Base):
     __tablename__ = 'parking_slots'
 
-    id: Mapped[str] = mapped_column(String(50), primary_key=True)
-    lot_id: Mapped[str] = mapped_column(String(50), ForeignKey('parking_lots.id', ondelete='CASCADE'), nullable=False)
-    slot_code: Mapped[str] = mapped_column(String(50), nullable=False)
-    slot_type: Mapped[str] = mapped_column(String(50), default='regular')
-    is_occupied: Mapped[bool] = mapped_column(Boolean, default=False)
-    is_reserved: Mapped[bool] = mapped_column(Boolean, default=False)
-    is_ev_enabled: Mapped[bool] = mapped_column(Boolean, default=False)
-    is_accessible: Mapped[bool] = mapped_column(Boolean, default=False)
-    is_active: Mapped[bool] = mapped_column(Boolean, default=True)
-    last_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
-    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True, autoincrement=True)
+    facility_id: Mapped[int] = mapped_column(Integer, ForeignKey('parking_facilities.id'), nullable=False)
+    slot_code: Mapped[str] = mapped_column(String(30), nullable=False)
+    slot_type: Mapped[str] = mapped_column(String(30), default='Standard', nullable=False)  # Standard, EV enabled, Accessible, Compact
+    slot_length: Mapped[float] = mapped_column(Float, default=4.8, nullable=False)  # in meters
+    slot_width: Mapped[float] = mapped_column(Float, default=2.4, nullable=False)   # in meters
+    is_electric_charging: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    is_accessible: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    is_occupied: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    congestion_level: Mapped[str] = mapped_column(String(20), default='low', nullable=False)  # low, medium, high
+    distance_to_destination: Mapped[float] = mapped_column(Float, default=50.0, nullable=False)  # in meters
+    status: Mapped[str] = mapped_column(String(20), default='available', nullable=False)  # available, occupied, reserved
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
 
-    # Relationships
-    lot: Mapped[ParkingLot] = relationship('ParkingLot', back_populates='slots')
-    allocations: Mapped[List[ParkingAllocation]] = relationship(
-        'ParkingAllocation',
-        back_populates='slot',
-        cascade='all, delete-orphan',
-    )
+    facility = relationship('ParkingFacility', back_populates='slots')
+    bookings = relationship('Booking', back_populates='slot')
+    node = relationship('ParkingNode', back_populates='slot', uselist=False)

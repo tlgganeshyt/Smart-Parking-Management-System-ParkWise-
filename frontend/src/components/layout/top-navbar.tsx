@@ -1,51 +1,70 @@
-import { Menu, Sparkles } from 'lucide-react';
-
-import { motion } from 'framer-motion';
-import { SearchBox } from '../ui/search-box';
-import { NotificationBell, ProfileMenu } from './profile-menu';
-import { ThemeToggle } from './theme-toggle';
+import { Menu, ShieldCheck, UserCircle, LogOut } from 'lucide-react';
+import { useAuth } from '../../context/auth-context';
 
 type TopNavbarProps = {
   onMenuClick: () => void;
 };
 
 export function TopNavbar({ onMenuClick }: TopNavbarProps) {
+  const { user, switchRole, logout } = useAuth();
+
   return (
-    <header className="sticky top-0 z-30 border-b border-white/5 bg-[rgba(15,23,42,0.78)] px-4 py-4 backdrop-blur-xl md:px-6 lg:px-8">
-      <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
-        <div className="flex items-center gap-3 xl:gap-4">
-          <button
-            aria-label="Open menu"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[rgb(var(--border)/0.18)] bg-[rgb(var(--card)/0.72)] text-white transition hover:-translate-y-0.5 hover:bg-white/[0.06] xl:hidden"
-            onClick={onMenuClick}
-            type="button"
-          >
-            <Menu className="h-4 w-4" />
-          </button>
-
-          <div>
-            <div className="flex items-center gap-2 text-[rgb(var(--secondary))]">
-              <Sparkles className="h-4 w-4" />
-              <p className="text-xs font-semibold uppercase tracking-[0.35em]">ParkSense AI</p>
-            </div>
-            <h1 className="mt-1 text-lg font-semibold text-white md:text-xl">Intelligent Real-Time Parking Platform</h1>
-          </div>
-        </div>
-
-        <div className="flex flex-1 items-center gap-3 xl:max-w-4xl xl:justify-end">
-          <SearchBox className="hidden flex-1 xl:block xl:max-w-xl" />
-          <div className="hidden xl:block">
-            <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
-              <ThemeToggle />
-            </motion.div>
-          </div>
-          <NotificationBell />
-          <ProfileMenu />
-        </div>
+    <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-slate-200 bg-white px-6">
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          onClick={onMenuClick}
+          className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 md:hidden"
+        >
+          <Menu className="h-5 w-5" />
+        </button>
+        <span className="hidden sm:inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
+          <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+          Central Parking Facility (Online)
+        </span>
       </div>
 
-      <div className="mt-4 xl:hidden">
-        <SearchBox />
+      <div className="flex items-center gap-4">
+        {/* Role Switcher for instant demo */}
+        <div className="flex items-center bg-slate-100 p-0.5 rounded-lg text-xs font-semibold">
+          <button
+            type="button"
+            onClick={() => switchRole('user')}
+            className={`px-3 py-1.5 rounded-md transition ${
+              user?.role === 'user' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+            }`}
+          >
+            Driver
+          </button>
+          <button
+            type="button"
+            onClick={() => switchRole('admin')}
+            className={`px-3 py-1.5 rounded-md transition ${
+              user?.role === 'admin' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+            }`}
+          >
+            Admin
+          </button>
+        </div>
+
+        {/* User Pill matching Figure 4.3 */}
+        <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 py-1.5 px-3">
+          {user?.role === 'admin' ? (
+            <ShieldCheck className="h-4 w-4 text-emerald-600" />
+          ) : (
+            <UserCircle className="h-4 w-4 text-blue-600" />
+          )}
+          <span className="text-xs font-semibold text-slate-800">{user?.full_name || 'Alex Morgan'}</span>
+        </div>
+
+        <button
+          type="button"
+          onClick={logout}
+          title="Sign out"
+          className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition"
+        >
+          <LogOut className="h-4 w-4" />
+        </button>
       </div>
     </header>
   );
